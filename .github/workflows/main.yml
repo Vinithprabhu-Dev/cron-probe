@@ -1,8 +1,13 @@
 name: probe
+
+# The cron was removed on 27 Dec 2026. It asked whether GitHub fires cron
+# schedules on this account, and the answer was that it fires them hours late,
+# which is why the Cloudflare Worker dispatches the real workflows instead.
+# Run it by hand if the question comes up again.
+
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
+
 jobs:
   b:
     runs-on: ubuntu-latest
